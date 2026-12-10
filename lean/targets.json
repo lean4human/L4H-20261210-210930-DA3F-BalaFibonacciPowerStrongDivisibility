@@ -24,6 +24,30 @@
           "value": "该命题确定了同一奇数底数的各次幂所对应的斐波那契数减一之后的最大公约数。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 1, all three Fibonacci indices equal one and both sides are zero. Exponent one is admitted, and zero exponents are excluded by the explicit positive-index assumptions.",
+        "correspondence": {
+          "conclusion": "Both sides are an exact natural-number equality, with Nat.gcd n m entirely inside the exponent on the right.",
+          "correspondence": "Each positive power of k indexes a Fibonacci value at least one, so Nat.fib of that index minus one represents the ordinary subtraction in the source.",
+          "definitions": "A000071 uses Fibonacci minus one at positive indices. A000045 gives the Fibonacci initial values and recurrence used by Nat.fib.",
+          "hypotheses": "The natural base k satisfies Odd k, which implies positivity. Both natural exponents have separate positivity premises.",
+          "reviewer": "site-review-_CbNmft56HpLi7J3CYMPW4aXyixlP03W1t3QuAxe5fM",
+          "scope": "The registered proposition covers Bala’s full single conjecture, with every positive odd base and every pair of positive exponents.",
+          "source_statement": "Peter Bala’s December 5, 2022 OEIS A000071 comment asks for the displayed greatest common divisor equality at powers of every positive odd integer."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses Odd, natural powers, Nat.fib, natural subtraction and Nat.gcd. These objects specify the statement without any assumptions from the later proof.",
+        "domains": "The variables k, n and m are naturals satisfying the source’s positivity and parity conditions. The gcd arguments are nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "5a1b74c033c8af69befb912768cff5238766a3b3d5f66050faed7a6480bfa295",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8732128f956431985503da0bc044e813229d836d4644a49ac4271db1d21f5964"
+        },
+        "nonvacuity": "For example k = 3, n = 1 and m = 2 satisfy the premises. Here the arguments of the outer gcd are 1 and 33, and the right side is 1.",
+        "preparer": "site-publication-8b287b2e246513cd602e3a6c796721d6ed55941f",
+        "reviewer": "site-review-_CbNmft56HpLi7J3CYMPW4aXyixlP03W1t3QuAxe5fM",
+        "source_sha256": "f1475a3e6a43ad0689c1d4d20d1d510388e1e8441ec819eb019fd58959e28768",
+        "target_digest": "f76dcc29d7c5d1da6bde123769e1add63d90d49071de599939942a88c364c034"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "8b287b2e246513cd602e3a6c796721d6ed55941f",
         "sha256": "f1475a3e6a43ad0689c1d4d20d1d510388e1e8441ec819eb019fd58959e28768"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f76dcc29d7c5d1da6bde123769e1add63d90d49071de599939942a88c364c034"
     }
   }

@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-210930-DA3F-BalaFibonacciPowerStrongDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_0=0$, $F_1=1$ and $F_{t+2}=F_{t+1}+F_t$ for every integer $t\\ge 0$. For $t\\ge 1$, set $a(t)=F_t-1$.\n\nProve that for every positive odd integer $k$, the sequence $(a(k^n))_{n\\ge 1}$ is strongly divisible. For all integers $n,m\\ge 1$, prove\n$$\n\\gcd\\bigl(a(k^n),a(k^m)\\bigr)=a\\bigl(k^{\\gcd(n,m)}\\bigr).\n$$",
+          "title": "Bala’s strong divisibility conjecture for Fibonacci minus one at powers of odd integers",
+          "value": "The result establishes an exact greatest common divisor law for Fibonacci numbers decreased by one when the indices are powers of a common odd base."
+        },
+        "zh": {
+          "statement": "设 $F_0=0$、$F_1=1$，且对每个整数 $t\\ge 0$，有 $F_{t+2}=F_{t+1}+F_t$。对 $t\\ge 1$，令 $a(t)=F_t-1$。\n\n证明对每个正奇整数 $k$，数列 $(a(k^n))_{n\\ge 1}$ 都具有强整除性。也就是说，对任意正整数 $n,m$，证明\n$$\n\\gcd\\bigl(a(k^n),a(k^m)\\bigr)=a\\bigl(k^{\\gcd(n,m)}\\bigr).\n$$",
+          "title": "Bala 关于奇数幂下标处斐波那契数减一的强整除猜想",
+          "value": "该命题确定了同一奇数底数的各次幂所对应的斐波那契数减一之后的最大公约数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A000071, COMMENTS, Peter Bala’s entry dated December 5, 2022",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in OEIS A000071 in 2022. Trureturing records a Lean proof in its companion blueprint as Theorem 1.1.",
+        "revision": "8b287b2e246513cd602e3a6c796721d6ed55941f",
+        "sha256": "f1475a3e6a43ad0689c1d4d20d1d510388e1e8441ec819eb019fd58959e28768"
+      },
+      "state": "preparing",
+      "target_digest": "f76dcc29d7c5d1da6bde123769e1add63d90d49071de599939942a88c364c034"
+    }
+  }
 }

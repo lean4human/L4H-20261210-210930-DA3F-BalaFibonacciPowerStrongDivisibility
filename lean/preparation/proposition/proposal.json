@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_0=0$, $F_1=1$ and $F_{t+2}=F_{t+1}+F_t$ for every integer $t\\ge 0$. For $t\\ge 1$, set $a(t)=F_t-1$.",
+      "id": "fibonacci-minus-one",
+      "lean_fragment": "Nat.fib (k ^ n) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive odd integer $k$, the sequence $(a(k^n))_{n\\ge 1}$ is strongly divisible. For all integers $n,m\\ge 1$, prove",
+      "id": "base-and-exponents",
+      "lean_fragment": "∀ k n m : ℕ, Odd k → 0 < n → 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\gcd\\bigl(a(k^n),a(k^m)\\bigr)=a\\bigl(k^{\\gcd(n,m)}\\bigr).\n$$",
+      "id": "strong-divisibility",
+      "lean_fragment": "Nat.gcd (Nat.fib (k ^ n) - 1) (Nat.fib (k ^ m) - 1) =\n      Nat.fib (k ^ Nat.gcd n m) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The greatest common divisor is taken on nonnegative integers with $\\gcd(0,0)=0$, so the assertion includes $k=1$.",
+      "id": "zero-gcd-boundary",
+      "lean_fragment": "∀ k n m : ℕ, Odd k → 0 < n → 0 < m →\n    Nat.gcd (Nat.fib (k ^ n) - 1) (Nat.fib (k ^ m) - 1) =\n      Nat.fib (k ^ Nat.gcd n m) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8b287b2e246513cd602e3a6c796721d6ed55941f",
+  "reading": {
+    "en": {
+      "contribution": "The claim gives the exact greatest common divisor of the two shifted Fibonacci values at powers of any common positive odd base.",
+      "credit": "Peter Bala proposed the conjecture in the December 5, 2022 comment on OEIS A000071. Trureturing later proved it in Lean, as recorded in its Blueprint, Theorem 1.1.",
+      "motivation": "Subtracting one from the Fibonacci numbers leads to a new question about which subsequences retain strong divisibility.",
+      "statement": "Let $F_0=0$, $F_1=1$ and $F_{t+2}=F_{t+1}+F_t$ for every integer $t\\ge 0$. For $t\\ge 1$, set $a(t)=F_t-1$.\n\nProve that for every positive odd integer $k$, the sequence $(a(k^n))_{n\\ge 1}$ is strongly divisible. For all integers $n,m\\ge 1$, prove\n$$\n\\gcd\\bigl(a(k^n),a(k^m)\\bigr)=a\\bigl(k^{\\gcd(n,m)}\\bigr).\n$$",
+      "title": "Bala’s strong divisibility conjecture for Fibonacci minus one at powers of odd integers"
+    },
+    "zh": {
+      "contribution": "猜想给出同一正奇数底数的任意两个正整数幂下标处，斐波那契数减一后的最大公约数。",
+      "credit": "Peter Bala 于 2022 年 12 月 5 日在 OEIS A000071 的评论栏提出猜想。Trureturing 后来在 Lean 中证明该命题，见其 Blueprint 定理 1.1。",
+      "motivation": "从斐波那契数减去一以后，可以追问哪些按下标抽取的子数列仍有强整除性。",
+      "statement": "设 $F_0=0$、$F_1=1$，且对每个整数 $t\\ge 0$，有 $F_{t+2}=F_{t+1}+F_t$。对 $t\\ge 1$，令 $a(t)=F_t-1$。\n\n证明对每个正奇整数 $k$，数列 $(a(k^n))_{n\\ge 1}$ 都具有强整除性。也就是说，对任意正整数 $n,m$，证明\n$$\n\\gcd\\bigl(a(k^n),a(k^m)\\bigr)=a\\bigl(k^{\\gcd(n,m)}\\bigr).\n$$",
+      "title": "Bala 关于奇数幂下标处斐波那契数减一的强整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-210930-DA3F-BalaFibonacciPowerStrongDivisibility",
+  "review_scope": {
+    "boundary_cases": "At k = 1, all three Fibonacci indices equal one and both sides are zero. Exponent one is admitted, and zero exponents are excluded by the explicit positive-index assumptions.",
+    "correspondence": {
+      "conclusion": "Both sides are an exact natural-number equality, with Nat.gcd n m entirely inside the exponent on the right.",
+      "correspondence": "Each positive power of k indexes a Fibonacci value at least one, so Nat.fib of that index minus one represents the ordinary subtraction in the source.",
+      "definitions": "A000071 uses Fibonacci minus one at positive indices. A000045 gives the Fibonacci initial values and recurrence used by Nat.fib.",
+      "hypotheses": "The natural base k satisfies Odd k, which implies positivity. Both natural exponents have separate positivity premises.",
+      "reviewer": "site-review-_CbNmft56HpLi7J3CYMPW4aXyixlP03W1t3QuAxe5fM",
+      "scope": "The registered proposition covers Bala’s full single conjecture, with every positive odd base and every pair of positive exponents.",
+      "source_statement": "Peter Bala’s December 5, 2022 OEIS A000071 comment asks for the displayed greatest common divisor equality at powers of every positive odd integer."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses Odd, natural powers, Nat.fib, natural subtraction and Nat.gcd. These objects specify the statement without any assumptions from the later proof.",
+    "domains": "The variables k, n and m are naturals satisfying the source’s positivity and parity conditions. The gcd arguments are nonnegative integers.",
+    "nonvacuity": "For example k = 3, n = 1 and m = 2 satisfy the premises. Here the arguments of the outer gcd are 1 and 33, and the right side is 1.",
+    "preparer": "site-publication-8b287b2e246513cd602e3a6c796721d6ed55941f",
+    "reviewer": "site-review-_CbNmft56HpLi7J3CYMPW4aXyixlP03W1t3QuAxe5fM",
+    "source_sha256": "f1475a3e6a43ad0689c1d4d20d1d510388e1e8441ec819eb019fd58959e28768",
+    "target_digest": "f76dcc29d7c5d1da6bde123769e1add63d90d49071de599939942a88c364c034"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A000071, COMMENTS, Peter Bala’s entry dated December 5, 2022",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in OEIS A000071 in 2022. Trureturing records a Lean proof in its companion blueprint as Theorem 1.1.",
+    "revision": "8b287b2e246513cd602e3a6c796721d6ed55941f",
+    "sha256": "f1475a3e6a43ad0689c1d4d20d1d510388e1e8441ec819eb019fd58959e28768"
+  },
+  "source_digest": "f1475a3e6a43ad0689c1d4d20d1d510388e1e8441ec819eb019fd58959e28768",
+  "sources": {
+    "README.md": {
+      "sha256": "f1475a3e6a43ad0689c1d4d20d1d510388e1e8441ec819eb019fd58959e28768"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k n m : ℕ, Odd k → 0 < n → 0 < m →\n    Nat.gcd (Nat.fib (k ^ n) - 1) (Nat.fib (k ^ m) - 1) =\n      Nat.fib (k ^ Nat.gcd n m) - 1\n",
+    "state": "preparing",
+    "target_digest": "f76dcc29d7c5d1da6bde123769e1add63d90d49071de599939942a88c364c034"
+  },
+  "target_id": "proposition"
+}

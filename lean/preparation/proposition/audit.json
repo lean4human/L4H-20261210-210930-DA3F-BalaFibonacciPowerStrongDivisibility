@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Fibonacci initial value at zero fixes the recurrence. All occurrences of a in the target use positive indices, including index one where the value is zero.",
+      "clause": "fibonacci-minus-one",
+      "conclusion": "The expression Nat.fib of the index minus one represents a(t) with ordinary subtraction on all indices of the conjecture.",
+      "definitions": "Nat.fib has initial values zero and one and satisfies the two-step Fibonacci recurrence cited through A000045. The subtraction occurs after Fibonacci evaluation.",
+      "dependencies": "Mathlib supplies Nat.fib and natural subtraction. The Fibonacci recurrence and positivity explain the correspondence to the source sequence.",
+      "hypotheses": "Odd k gives k at least one, so every positive power used as an index has Fibonacci value at least one.",
+      "nonvacuity": "For k = 3 and n = 1 the index is three, and Nat.fib 3 minus one has value one under the stated definition.",
+      "quantifiers": "The displayed recurrence holds for each integer t from zero, and the shifted sequence a is used at every positive index.",
+      "scope_and_credit": "The positive-index sequence is the one defined by OEIS A000071. Bala uses it in the conjecture, and the Blueprint uses the same Fibonacci shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base one and exponent one are permitted. Base zero is even, and exponent zero is excluded on either side by the corresponding positivity premise.",
+      "clause": "base-and-exponents",
+      "conclusion": "For every admissible triple the Lean goal compares the shifted Fibonacci values belonging to one and the same base.",
+      "definitions": "Odd k is parity on natural numbers. In this domain oddness entails positivity, so every admissible k is a positive odd integer.",
+      "dependencies": "Natural powers and natural-number order interpret the domains. Nat.gcd of positive exponents is positive, so the right-hand index also lies in the required domain.",
+      "hypotheses": "The two implications require 0 < n and 0 < m separately, matching the integer inequalities n ≥ 1 and m ≥ 1.",
+      "nonvacuity": "The odd base three with exponents one and two provides an admissible triple with distinct indices.",
+      "quantifiers": "The universal binder ranges independently over the common base k and the exponents n and m.",
+      "scope_and_credit": "The domain matches Bala’s December 2022 comment and leaves the full scope of the later Blueprint theorem available.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n equals m, gcd of a value with itself gives that value and the exponent gcd is n. This includes the zero value when k is one.",
+      "clause": "strong-divisibility",
+      "conclusion": "The Lean equation gives exactly the strong divisibility identity, including the Fibonacci shift on the right.",
+      "definitions": "The outer gcd takes the two shifted Fibonacci values. The inner gcd takes the exponents and is itself the exponent of the same k.",
+      "dependencies": "Nat.gcd is used for both the gcd of the exponents and the gcd of the values. Equality in the naturals gives the full identity in the original comment.",
+      "hypotheses": "Using one positive odd base and two positive exponents puts both outer gcd arguments and the right-hand term in the defined shifted sequence.",
+      "nonvacuity": "At k = 3, n = 1 and m = 2 the gcd of one and thirty-three is one and the exponent gcd is one.",
+      "quantifiers": "The equality holds for all three universally bound variables satisfying the base and exponent conditions.",
+      "scope_and_credit": "Bala stated this equality explicitly. Trureturing’s Theorem 1.1 and result declaration prove the same equality under the same binders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three powers of one give index one. The convention gcd(0,0) = 0 evaluates this case within the equality.",
+      "clause": "zero-gcd-boundary",
+      "conclusion": "For base one, the outer gcd has two zero arguments and returns zero, and the right-hand shifted Fibonacci value is also zero.",
+      "definitions": "Nat.gcd is defined on naturals including zero, and Nat.fib 1 minus one is zero.",
+      "dependencies": "The boundary uses Mathlib’s natural power, Fibonacci and gcd operations, with 1 raised to any natural exponent equal to 1.",
+      "hypotheses": "The premises admit k = 1 without a lower bound above one. Positive n and m remain the only exponent conditions.",
+      "nonvacuity": "The triple k = 1, n = 1, m = 1 satisfies the assumptions and exercises this zero-value case.",
+      "quantifiers": "Base one is among the universally quantified odd naturals, and the boundary calculation works for every positive pair n and m.",
+      "scope_and_credit": "Bala’s condition of a positive odd base includes one. The Blueprint explicitly records the same zero-value case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8732128f956431985503da0bc044e813229d836d4644a49ac4271db1d21f5964",
+  "repository": "lean4human/L4H-20261210-210930-DA3F-BalaFibonacciPowerStrongDivisibility",
+  "reviewer_operation": "site-review-_CbNmft56HpLi7J3CYMPW4aXyixlP03W1t3QuAxe5fM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The December 5, 2022 comment by Peter Bala in OEIS A000071 contains one universally quantified conjecture. The sequence definition and offset, common positive odd base, both positive exponents and both sides of the gcd identity are captured in the frozen README and Target.lean. The positive indices make natural subtraction faithful, including base one with zero on both sides. The separate McGarvey item in the FORMULA section asks for a golden-ratio floor recurrence. The Trureturing Blueprint names Peter Bala’s original conjecture and records Theorem 1.1 as a later proof of the full statement.",
+  "source_digest": "f1475a3e6a43ad0689c1d4d20d1d510388e1e8441ec819eb019fd58959e28768",
+  "target_id": "proposition"
+}
